@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="modulepreload" href="/scram2/transport-epoxy.mjs">
+    <link rel="preload" href="/scram2/scramjet.js" as="script">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Agbalumo&display=swap" rel="stylesheet"> 
+    <link rel="stylesheet" href="index.cur2.css">
+    <script src="/scram2/scramjet.js"></script>
+    <script src="/scram2/controller.api.js"></script>
+    <script src="theme.black5.js?v=26"></script>
+    <link type="stylesheet" href="index.css">
+    <title>niche chan</title>
+  <script src="/panic.js"></script>
+  <script src="no-tooltips.js?v=1" defer></script>
+</head>
+<body>
+    <div class="fixed top-0 left-0 w-screen bg-blue-300 border-b-2 border-blue-400" style="z-index:60;">
+      <div class="flex flex-nowrap items-end gap-2 px-3 pt-2">
+        <div id="tab-strip" class="flex gap-2 overflow-x-auto items-end min-w-0" style="max-width:calc(100vw - 60px);"></div>
+        <button id="new-tab" title="New tab" class="font-sans mb-1 w-8 h-8 shrink-0 rounded-xl bg-blue-400 text-blue-50 cursor-pointer hover:bg-blue-500 transition flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+      </div>
+      <div class="flex flex-nowrap gap-2 items-center px-3 pb-2">
+        <button id="nav-back" title="Back" class="font-sans w-9 h-9 shrink-0 rounded-xl bg-blue-400 text-blue-50 cursor-pointer hover:bg-blue-500 transition flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+        <button id="nav-fwd" title="Forward" class="font-sans w-9 h-9 shrink-0 rounded-xl bg-blue-400 text-blue-50 cursor-pointer hover:bg-blue-500 transition flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+        <button id="nav-reload" title="Reload" class="font-sans w-9 h-9 shrink-0 rounded-xl bg-blue-400 text-blue-50 cursor-pointer hover:bg-blue-500 transition flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
+        <button id="nav-home" title="Home" class="font-sans w-9 h-9 shrink-0 rounded-xl bg-blue-400 text-blue-50 cursor-pointer hover:bg-blue-500 transition flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button>
+        <button id="mv-logo-btn" title="Mullvad VPN" class="font-sans w-7 h-7 shrink-0 rounded-xl bg-blue-400 cursor-pointer hover:bg-blue-500 transition flex items-center justify-center overflow-hidden" style="padding:0;border:none;"><img src="mullvad.png" alt="Mullvad VPN" style="width:28px;height:28px;object-fit:cover;display:block;"></button>
+        <select id="browser-loc" title="Proxy location" class="font-sans h-9 shrink-0 rounded-xl border border-blue-500 bg-blue-400 text-blue-50 px-1 text-xs outline-none cursor-pointer hover:bg-blue-500 transition" style="max-width:150px;display:none;">
+          <option value="vps">🇺🇸 VPS</option>
+          <option value="mullvad-us">🇺🇸 Mullvad US</option>
+          <option value="mullvad-eu">🇪🇺 Mullvad EU</option>
+          <option value="mullvad-se">🇸🇪 Mullvad SE</option>
+        </select>
+        <button id="mullvad-cycle" style="display:none" title="Next Mullvad location" class="font-sans w-9 h-9 shrink-0 rounded-xl bg-blue-400 text-blue-50 cursor-pointer hover:bg-blue-500 transition flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
+        <button id="mullvad-toggle" style="display:none" title="Turn Mullvad routing on/off" class="font-sans h-9 shrink-0 rounded-xl border border-blue-500 bg-blue-400 text-blue-50 px-3 text-xs outline-none cursor-pointer hover:bg-blue-500 transition">MV ON</button>
+        <span id="mv-exit" title="Live proxy exit" class="font-sans h-9 shrink-0 hidden sm:flex items-center rounded-xl border border-blue-500 bg-blue-200 text-blue-900 px-2 text-[10px] whitespace-nowrap overflow-hidden" style="max-width:190px;">...</span>
+        <div class="flex-1 min-w-0 relative flex items-center">
+          <span id="lock-icon" class="absolute left-3 pointer-events-none" style="color:#15803d;"></span>
+          <input id="browser-input" type="text" placeholder="Surf the web..." name="niche-omnibox" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-autocomplete="none" class="font-sans w-full h-9 bg-blue-200 border border-blue-500 text-left rounded-2xl text-blue-900 text-sm outline-none pl-9 pr-3" />
+          <div id="suggest" style="display:none;"></div>
+        </div>
+        <div id="music-chip" title="Nothing playing" class="font-sans h-9 shrink-0 max-w-[280px] flex items-center gap-2 pl-1 pr-1 rounded-2xl border border-blue-500 bg-blue-200 text-blue-900 cursor-pointer select-none">
+          <span id="music-chip-idle" class="w-7 h-7 rounded-full shrink-0 flex items-center justify-center" style="background: color-mix(in srgb, currentColor 18%, transparent);" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="opacity: .55;"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </span>
+          <img id="music-chip-art" alt="" hidden class="w-7 h-7 rounded-full object-cover bg-blue-300 shrink-0">
+          <div class="min-w-0 hidden sm:block">
+            <div id="music-chip-title" class="text-[11px] font-bold leading-tight truncate"></div>
+            <div id="music-chip-artist" class="text-[10px] leading-tight truncate opacity-70"></div>
+          </div>
+          <button id="music-chip-toggle" type="button" hidden aria-label="Pause" title="Pause" class="w-7 h-7 shrink-0 rounded-full bg-blue-300 hover:bg-blue-400 transition flex items-center justify-center"></button>
+          <button id="music-chip-next" type="button" hidden aria-label="Next track" title="Next" class="w-7 h-7 shrink-0 rounded-full bg-blue-300 hover:bg-blue-400 transition flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 5a1 1 0 0 0-2 0v14a1 1 0 1 0 2 0V5z"/><path d="M4.5 5.8v12.4a1 1 0 0 0 1.55.83l9.1-6.2a1 1 0 0 0 0-1.66l-9.1-6.2a1 1 0 0 0-1.55.83z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <link rel="stylesheet" href="n1browse.css?v=7">
+<div id="mv-panel" hidden style="position:fixed;left:8px;top:88px;z-index:60;width:330px;max-width:92vw;max-height:70vh;">
+  <div style="display:flex;align-items:center;gap:10px;padding:14px 16px 10px;">
+    <img src="mullvad.png" alt="" style="width:24px;height:24px;border-radius:50%;object-fit:cover;display:block;">
+    <span style="font-weight:700;font-size:15px;letter-spacing:.2px;">mullvad vpn</span>
+    <label class="mv-switch" title="Enable / disable Mullvad VPN"><input type="checkbox" id="mv-panel-toggle"><span></span></label>
+  </div>
+  <div id="mv-current" style="padding:0 16px 10px;color:#b9b9c0;font-size:12px;border-bottom:1px solid #1d1d22;">vpn: ...</div>
+  <div style="padding:10px 12px 4px;"><input id="mv-filter" placeholder="filter country / city..." autocomplete="off"></div>
+  <div id="mv-list"></div>
+</div>
+
+<div id="rbx-help" hidden>
+  <div class="rbx-card" role="dialog" aria-modal="true" aria-labelledby="rbx-help-title" aria-describedby="rbx-help-intro">
+    <div class="rbx-head">
+      <h1 id="rbx-help-title">Before you sign in to Roblox</h1>
+      <button id="rbx-help-close" type="button" class="rbx-x" aria-label="Close">&times;</button>
+    </div>
+    <p id="rbx-help-intro">Roblox on Niche runs right in your browser. A few things to know:</p>
+    <div class="rbx-list">
+      <div class="rbx-item">
+        <h2>Sign in with your email</h2>
+        <p>Enter the email on your Roblox account and we'll send you a one-time code. Password sign-in doesn't work here.</p>
+      </div>
+      <div class="rbx-item">
+        <h2>A puzzle may show up first</h2>
+        <p>We switch it to the audio version when we can. If it stays a picture puzzle, tap the headphones button, then type what you hear.</p>
+      </div>
+      <div class="rbx-item">
+        <h2>Your sign-in stays on this device</h2>
+        <p>Your Roblox login is stored only in this browser. Achroma's servers never see it or keep it.</p>
+      </div>
+      <div class="rbx-item">
+        <h2>Each browser signs in on its own</h2>
+        <p>On another device, or after clearing this browser's data, you'll need to sign in again.</p>
+      </div>
+      <div class="rbx-item">
+        <h2>On a shared computer, sign out after</h2>
+        <p>Anyone who uses this browser after you could play as you until you sign out.</p>
+      </div>
+    </div>
+    <div class="rbx-nav">
+      <button id="rbx-help-ok" type="button" class="rbx-btn">Got it</button>
+    </div>
+  </div>
+</div>
+
+<div id="frames-wrap" class="fixed left-0 right-0 top-[84px] bottom-0"></div>
+
+    <script src="n1browse.js?v=64"></script>
+    <script src="music-engine.js?v=6"></script>
+
+    <script>
+    (function () {
+      var chip = document.getElementById('music-chip');
+      var art = document.getElementById('music-chip-art');
+      var title = document.getElementById('music-chip-title');
+      var artist = document.getElementById('music-chip-artist');
+      var toggle = document.getElementById('music-chip-toggle');
+      var next = document.getElementById('music-chip-next');
+      var idleIcon = document.getElementById('music-chip-idle');
+
+      var playIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.53.85l10.4-6.8a1 1 0 0 0 0-1.7L9.53 4.35A1 1 0 0 0 8 5.2z"/></svg>';
+      var pauseIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>';
+
+      var engine = null;
+      try {
+        engine = window.__t9music || window.__createMusicEngine();
+        window.__t9music = engine;
+      } catch (error) {}
+
+      var frame = null;
+      var lastSeen = 0;
+      var lastTitle = null;
+      var lastArtist = null;
+      var lastArt = null;
+      var lastPlaying = null;
+
+      function showIdle() {
+        chip.style.display = 'flex';
+        frame = null;
+        lastSeen = 0;
+        lastTitle = lastArtist = lastArt = lastPlaying = null;
+        art.hidden = true;
+        art.removeAttribute('src');
+        idleIcon.hidden = false;
+        title.textContent = 'Nothing playing';
+        artist.textContent = '';
+        toggle.hidden = true;
+        next.hidden = true;
+        chip.title = 'Nothing playing';
+        chip.setAttribute('aria-label', 'Nothing playing');
+      }
+
+      function setPlaying(on) {
+        if (on === lastPlaying) return;
+        lastPlaying = on;
+        toggle.innerHTML = on ? pauseIcon : playIcon;
+        toggle.setAttribute('aria-label', on ? 'Pause' : 'Play');
+        toggle.title = on ? 'Pause' : 'Play';
+      }
+
+      function show(trackTitle, trackArtist, artURL) {
+        chip.style.display = 'flex';
+        art.hidden = false;
+        idleIcon.hidden = true;
+        toggle.hidden = false;
+        next.hidden = false;
+        if (trackTitle !== lastTitle) {
+          lastTitle = trackTitle;
+          title.textContent = trackTitle || '';
+        }
+        if (trackArtist !== lastArtist) {
+          lastArtist = trackArtist;
+          artist.textContent = trackArtist || '';
+        }
+        if (artURL !== lastArt) {
+          lastArt = artURL;
+          if (artURL) {
+            if (art.getAttribute('src') !== artURL) art.src = artURL;
+          } else {
+            art.removeAttribute('src');
+          }
+        }
+        var label = [trackTitle, trackArtist].filter(Boolean).join(' — ') || 'Now playing';
+        if (chip.title !== label) chip.title = label;
+        chip.setAttribute('aria-label', label);
+      }
+
+      function postOpen(target) {
+        var attempts = 0;
+        var timer = setInterval(function () {
+          attempts += 1;
+          try {
+            target.postMessage({ type: 'niche-music-control', action: 'open' }, '*');
+          } catch (error) {}
+          if (attempts >= 4) clearInterval(timer);
+        }, 400);
+      }
+
+      function openPlayer() {
+        var existing = null;
+        try {
+          existing = window.nicheActivateDoc && window.nicheActivateDoc('#np-view');
+        } catch (error) {}
+        if (existing) {
+          postOpen(existing.contentWindow);
+          return;
+        }
+        try {
+          if (window.nicheBrowserOpen) window.nicheBrowserOpen('niche://music');
+        } catch (error) {}
+        var tries = 0;
+        var timer = setInterval(function () {
+          tries += 1;
+          var opened = null;
+          try {
+            opened = window.nicheActivateDoc && window.nicheActivateDoc('#np-view');
+          } catch (error) {}
+          if (opened) {
+            clearInterval(timer);
+            postOpen(opened.contentWindow);
+          } else if (tries > 40) {
+            clearInterval(timer);
+          }
+        }, 250);
+      }
+
+      if (engine && typeof engine.on === 'function') {
+        var artistName = window.__musicArtistName || function (track) {
+          return track && track.artist ? (typeof track.artist === 'string' ? track.artist : track.artist.name) : '';
+        };
+        var artURL = window.__musicArtURL || function (url) { return url || ''; };
+
+        var paint = function () {
+          var state = engine.getState();
+          var track = state.track;
+          var live = Boolean(track && (state.playing || engine.audio.currentSrc));
+          if (!live) {
+            showIdle();
+            return;
+          }
+          show(track.title || 'Unknown track', artistName(track), artURL(track.artwork));
+          setPlaying(state.playing);
+        };
+
+        engine.on(paint);
+        paint();
+
+        toggle.addEventListener('click', function (event) {
+          event.stopPropagation();
+          engine.toggle();
+        });
+
+        next.addEventListener('click', function (event) {
+          event.stopPropagation();
+          engine.next();
+        });
+
+        chip.addEventListener('click', function (event) {
+          if (event.target.closest('button')) return;
+          openPlayer();
+        });
+        return;
+      }
+
+      function send(action) {
+        if (!frame) return;
+        try {
+          frame.postMessage({ type: 'niche-music-control', action: action }, '*');
+        } catch (error) {}
+      }
+
+      showIdle();
+
+      window.addEventListener('message', function (event) {
+        var data = event.data;
+        if (!data || data.type !== 'niche-music-state') return;
+        lastSeen = Date.now();
+        frame = event.source;
+
+        if (!data.hasTrack) {
+          showIdle();
+          return;
+        }
+
+        show(data.title, data.artist, data.art);
+        setPlaying(data.playing === true);
+      });
+
+      toggle.addEventListener('click', function (event) {
+        event.stopPropagation();
+        send('toggle');
+      });
+
+      next.addEventListener('click', function (event) {
+        event.stopPropagation();
+        send('next');
+      });
+
+      chip.addEventListener('click', function (event) {
+        if (event.target.closest('button')) return;
+        send('open');
+      });
+
+      setInterval(function () {
+        if (lastSeen && Date.now() - lastSeen > 12000) showIdle();
+      }, 2000);
+    })();
+    </script>
+</body>
+</html>
