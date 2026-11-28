@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Agbalumo&display=swap" rel="stylesheet"> 
+    <script src="theme.black5.js?v=26"></script>
+    <link rel="stylesheet" href="page-fx.css?v=2">
+    <link rel="stylesheet" href="nai.css?v=1">
+    <script src="page-fx.js?v=4" defer></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+    <title>Niche</title>
+  <script src="/panic.js"></script>
+</head>
+
+<body class="font-sans p-2">
+<div id="ai-app" class="mx-auto w-[99%] h-[93vh] mt-3 flex gap-2 items-stretch">
+    <div id="ai-side" class="w-60 shrink-0 rounded-2xl bg-blue-300/85 border-2 border-blue-400 flex flex-col p-2 overflow-hidden box-border shadow-lg">
+        <button id="new-chat-btn" class="font-sans w-full h-11 shrink-0 rounded-xl border border-blue-500 bg-blue-500 text-white text-sm cursor-pointer transition hover:bg-blue-600 flex items-center justify-center gap-2">+ New chat</button>
+        <div id="chat-history" class="flex-1 overflow-y-auto flex flex-col gap-1 py-2 min-h-0"></div>
+        <div class="pt-2 border-t border-blue-400 shrink-0">
+            <div class="font-sans text-blue-800 text-xs font-bold px-1 pb-1">Provider</div>
+            <select id="provider-selector" class="font-sans w-full h-10 rounded-xl border border-blue-500 bg-blue-400 text-blue-50 px-2 text-sm outline-none cursor-pointer hover:bg-blue-500 transition focus:ring-2 focus:ring-blue-600 mb-2">
+              <option value="emis">Emis</option>
+              <option value="nvidia">Nvidia</option>
+            </select>
+            <div class="font-sans text-blue-800 text-xs font-bold px-1 pb-1">Model</div>
+            <select id="model-selector" class="font-sans w-full h-10 rounded-xl border border-blue-500 bg-blue-400 text-blue-50 px-2 text-sm outline-none cursor-pointer hover:bg-blue-500 transition focus:ring-2 focus:ring-blue-600">
+            </select>
+            <div class="pt-2">
+                <div class="flex justify-between items-center px-1 pb-1">
+                    <div class="font-sans text-blue-800 text-xs font-bold">Usage</div>
+                    <div id="quota-side-text" class="font-sans text-blue-800 text-xs opacity-70">0%</div>
+                </div>
+                <div class="pb-2">
+                    <div class="flex justify-between items-center px-1">
+                        <span class="font-sans text-blue-800 text-xs">Requests</span>
+                        <span id="usage-req-text" class="font-sans text-blue-800 text-xs opacity-70">0 / 15</span>
+                    </div>
+                    <div class="usage-track h-2 rounded-full border overflow-hidden mt-1">
+                        <div id="usage-req-bar" class="usage-fill h-full rounded-full" style="width:0%"></div>
+                    </div>
+                </div>
+                <div class="pb-2">
+                    <div class="flex justify-between items-center px-1">
+                        <span class="font-sans text-blue-800 text-xs">Tokens</span>
+                        <span id="usage-tok-text" class="font-sans text-blue-800 text-xs opacity-70">0 / 123K</span>
+                    </div>
+                    <div class="usage-track h-2 rounded-full border overflow-hidden mt-1">
+                        <div id="usage-tok-bar" class="usage-fill h-full rounded-full" style="width:0%"></div>
+                    </div>
+                </div>
+                <div class="pb-1">
+                    <div class="flex justify-between items-center px-1">
+                        <span class="font-sans text-blue-800 text-xs">Total used</span>
+                        <span id="usage-total-text" class="font-sans text-blue-800 text-xs opacity-70">0%</span>
+                    </div>
+                    <div class="usage-track h-2 rounded-full border overflow-hidden mt-1">
+                        <div id="usage-total-bar" class="usage-fill h-full rounded-full" style="width:0%"></div>
+                    </div>
+                </div>
+                <div id="usage-reset" class="font-sans text-blue-800 text-xs opacity-60 px-1 pt-1">Resets in 3h 0m</div>
+            </div>
+        </div>
+    </div>
+    <div id="chat-container" class="flex-1 min-w-0 rounded-2xl bg-blue-300/85 border-2 border-blue-400 flex flex-col p-2 overflow-hidden shadow-lg">
+        <div class="flex items-center gap-2 px-2 py-3 shrink-0">
+            <button id="side-toggle" title="Toggle sidebar" class="w-9 h-9 shrink-0 rounded-xl border border-blue-500 bg-blue-400 text-blue-50 cursor-pointer transition hover:bg-blue-500 flex items-center justify-center text-lg">☰</button>
+            <span id="chat-title" class="font-sans text-blue-800 font-bold truncate">New chat</span>
+        </div>
+
+        <div id="chat-feed" class="flex-1 overflow-y-auto p-6 flex flex-col gap-4 w-full box-border relative">
+            
+            <div id="welcome-screen" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+                <div id="greeting-text" class="font-sans text-blue-800 font-bold text-2xl mb-6"></div>
+                <div id="suggestions" class="grid grid-cols-2 gap-3 w-full max-w-md">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="p-4 shrink-0">
+            <div id="attach-preview"><img id="attach-thumb" alt="" /><span id="attach-name" class="font-sans text-blue-100 text-xs"></span><button id="attach-remove" type="button">✕</button></div>
+            <div class="flex gap-2 items-center w-full box-border">
+                <span id="quota-count" title="Messages left (15 per 3 hours, both providers combined)" class="font-sans text-blue-800 text-xs shrink-0 opacity-70 select-none">15/15</span>
+                <input id="chat-input" type="text" placeholder="Message Niche AI..." class="font-sans flex-1 min-w-0 h-12 rounded-2xl border border-blue-500 bg-blue-400 text-blue-50 placeholder-blue-100 px-4 text-[15px] outline-none box-border transition focus:ring-2 focus:ring-blue-600 focus:bg-blue-500" />
+                <input id="file-input" type="file" accept="image/*" hidden />
+                <button id="attach-btn" class="w-12 h-12 shrink-0 rounded-2xl border-none bg-blue-500 text-white cursor-pointer transition hover:bg-blue-600 flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
+                <button id="send-btn" class="w-12 h-12 shrink-0 rounded-2xl border-none bg-blue-500 text-white text-[22px] cursor-pointer transition hover:bg-blue-600 flex items-center justify-center">↑</button>
+            </div>
+        </div>
+    </div>
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.0/lib/marked.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/common.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="nai.js?v=5"></script>
+<script src="online.js?v=2"></script>
+  <script src="dotgrid.js?v=1" defer></script>
+</body>
+</html>
