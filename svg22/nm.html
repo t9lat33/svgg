@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Agbalumo&display=swap" rel="stylesheet"> 
+    <link rel="stylesheet" href="index.cur2.css">
+    <script src="https://cdn.jsdelivr.net/gh/luminsdk/script@latest/lumin.min.js"></script>
+    <link rel="modulepreload" href="/scram2/transport-epoxy.mjs">
+    <link rel="preload" href="/scram2/scramjet.js" as="script">
+    <script src="/scram2/scramjet.js"></script>
+    <script src="/scram2/controller.api.js"></script>
+    <script src="nm.js?v=11"></script>
+    <script src="theme.black5.js?v=26"></script>
+    <link rel="stylesheet" href="page-fx.css?v=2">
+    <script src="page-fx.js?v=4" defer></script>
+    <title>Niche</title>
+  <script src="/panic.js"></script>
+    <style>
+      html.has-dotgrid body {
+        background-color: transparent !important;
+      }
+      html.has-dotgrid #nm-shell {
+        background-color: color-mix(in srgb, var(--niche-card, #101a14) 64%, transparent) !important;
+      }
+      #niche-dotgrid {
+        position: fixed;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        pointer-events: none;
+      }
+    </style>
+</head>
+
+<body>
+
+<!-- outer layer div and stuff blah blah blah-->
+
+
+<div id="nm-shell" class="mx-auto w-[99%] h-[765px] mt-3 rounded-2xl bg-blue-300 border-2 border-blue-400 flex flex-row flex-wrap content-start gap-2 p-2 ">
+        <div class="flex justify-center w-full py-2">
+                        <input id="nm-search" type="text" placeholder="Search Movies and TV Shows..." class=" font-sans h-12 bg-blue-300 border border-blue-500 text-center rounded-2xl w-[350px] transition-all duration-300 ease-out focus:w-[550px]"/>
+                        </div>
+<!--movies and tv shows and stuff-->
+
+            <div data-fx class="bg-blue-400 border-2 border-blue-400 p-2 rounded-xl w-50 h-72 flex flex-col items-center justify-start cursor-pointer hover:bg-blue-300 transition-all m-1 relative">
+                                <img class="w-full h-40 object-cover rounded-md" src="logo.png">
+                                <p class="font-sans text-blue-500 text-[36px] text-center mt-5">Movie 1</p>
+                            <p class="font-sans relative text-blue-500 text-[14px] text-center mt-3 self-start">2026</p>
+
+            </div>
+            <div data-fx class="bg-blue-400 border-2 border-blue-400 p-2 rounded-xl w-50 h-72 flex flex-col items-center justify-start cursor-pointer hover:bg-blue-300 transition-all m-1 relative">
+                                <img class="w-full h-40 object-cover rounded-md" src="logo.png">
+                                <p class="font-sans text-blue-500 text-[36px] text-center mt-5">Movie 1</p>
+                                <p class="font-sans relative text-blue-500 text-[14px] text-center mt-3 self-start">2026</p>
+
+            </div>
+
+
+
+           </div>
+    
+             <script src="online.js?v=2"></script>
+
+  <script src="dotgrid.js?v=1" defer></script>
+</body>
+</html> 
